@@ -1,0 +1,15 @@
+apiVersion: multienv.example.com/v1alpha1
+kind: BranchEnvironment
+metadata:
+  name: dev1
+  namespace: operater
+spec:
+  version: "dev1"
+  services:
+    - name: service-b
+      image: nginx:1.24-alpine
+      replicas: 1
+      port: 80
+      env:
+        - name: BRANCH
+          value: "dev1"

@@ -1,0 +1,17 @@
+apiVersion: multienv.example.com/v1alpha1
+kind: BranchEnvironment
+metadata:
+  name: master
+  namespace: operater
+spec:
+  version: "master"
+  default: true
+  services:
+    - name: service-a
+      image: nginx:1.25-alpine
+      replicas: 1
+      port: 80
+    - name: service-b
+      image: nginx:1.25-alpine
+      replicas: 1
+      port: 80

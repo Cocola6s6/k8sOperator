@@ -1,0 +1,45 @@
+# Binaries
+/manager
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+
+# Go
+/vendor/
+*.test
+*.out
+go.work
+go.work.sum
+coverage.out
+coverage.html
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env / local overrides
+.env
+.env.local
+*.local
+
+# Downloaded Istio (see GUIDE.md: download with curl, then use istioctl)
+istio-*/
+
+# Logs and temp
+*.log
+/tmp/
+/temp/
+
+# Build / dist
+/dist/
+/build/

@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: operater
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: multienv-operator-controller-manager
+  namespace: operater
+  labels:
+    app: multienv-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: multienv-operator
+  template:
+    metadata:
+      labels:
+        app: multienv-operator
+    spec:
+      serviceAccountName: multienv-operator-controller-manager
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: manager
+          image: cocola6s6/multienv-operator:latest
+          imagePullPolicy: Always
+          command:
+            - /manager
+          args:
+            - --leader-elect
+          ports:
+            - containerPort: 8080
+              name: metrics
+            - containerPort: 8081
+              name: health
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            limits:
+              cpu: 500m
+              memory: 128Mi
+            requests:
+              cpu: 10m
+              memory: 64Mi
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: multienv-operator-controller-manager
+  namespace: operater
